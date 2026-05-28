@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>GymMasterPro - Entrenador Digital</title>
+
+    <meta name="description" content="GymMasterPro - Entrenador Personal Digital. Rutinas personalizadas, motivación diaria y asesoría profesional con Kevin Daniel Rincón.">
+    <meta name="keywords" content="gimnasio, rutinas, entrenador personal, fitness, gymmasterpro, Kevin Rincon, ejercicio, bajar de peso, subir masa muscular">
+    <meta name="author" content="Kevin Daniel Rincón">
+    <meta name="robots" content="index, follow">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div id="loader">
+    <div class="spinner"></div>
+</div>
+
+<nav class="navbar">
+    <div>
+        <h2>GymMasterPro</h2>
+        <p class="tagline-entrenador">Entrenador Personal Certificado</p>
+    </div>
+
+    <div class="menu-btn">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+    <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="#formulario">Rutina</a></li>
+        <li><a href="#alimentacion">Alimentación</a></li>
+        <li><a href="#suplementos">Suplementos</a></li>
+        <li><a href="#motivacion">Motivación</a></li>
+        <li><a href="sobre-mi.html">Sobre mí</a></li>
+        <li><a href="perfil.html">Mi perfil</a></li>
+        <li><a href="historial.html">Historial</a></li>
+        <li><a href="progreso.html">Progreso</a></li>
+        <li><a href="admin.html">Admin</a></li>
+    </ul>
+</nav>
+
+<section id="inicio" class="hero reveal">
+    <div class="hero-text">
+        <h1 id="typing"></h1>
+        <p>Genera rutinas personalizadas según tu objetivo, nivel y sexo.</p>
+        <a href="#formulario" class="btn">Comenzar ahora</a>
+    </div>
+</section>
+
+<section id="formulario" class="form-section reveal">
+    <h2>Genera tu rutina personalizada</h2>
+
+    <form id="userForm">
+        <div class="form-group">
+            <label>Nombre:</label>
+            <input type="text" id="nombre" required>
+        </div>
+
+        <div class="form-group">
+            <label>Sexo:</label>
+            <select id="sexo" required>
+                <option value="hombre">Hombre</option>
+                <option value="mujer">Mujer</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Objetivo:</label>
+            <select id="objetivo" required>
+                <option value="bajar">Bajar de peso</option>
+                <option value="subir">Subir masa muscular</option>
+                <option value="mantener">Mantenerse</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Nivel:</label>
+            <select id="nivel" required>
+                <option value="principiante">Principiante</option>
+                <option value="intermedio">Intermedio</option>
+                <option value="avanzado">Avanzado</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn">Generar rutina</button>
+    </form>
+</section>
+
+<section class="result-section reveal">
+    <h2>Tu rutina semanal</h2>
+
+    <button id="btnBorrarRutina" class="btn" style="margin-bottom:25px;">
+        Borrar última rutina
+    </button>
+
+    <div id="rutina" class="rutina-box"></div>
+</section>
+
+<section id="alimentacion" class="alimentacion-section reveal">
+    <h2>Plan de alimentación recomendado</h2>
+    <div id="planAlimentacion" class="alimentacion-box"></div>
+</section>
+
+<!-- ⭐⭐⭐ SECCIÓN DE SUPLEMENTOS (NUEVA, COMPLETA, FUNCIONAL) ⭐⭐⭐ -->
+<section id="suplementos" class="suplementos-section reveal">
+    <h2>Suplementos recomendados</h2>
+    <div id="listaSuplementos" class="grid-suplementos"></div>
+</section>
+
+<!-- MODAL DE SUPLEMENTOS -->
+<div id="modalSuplemento" class="modal">
+    <div class="modal-content">
+        <span onclick="cerrarModal()" class="close">&times;</span>
+
+        <h2 id="modalNombre"></h2>
+        <img id="modalImg" class="modal-img" alt="Suplemento">
+        <p id="modalUso"></p>
+
+        <h3>Métodos de pago</h3>
+        <div class="pagos">
+            <img src="img/nequi.png" alt="Nequi">
+            <img src="img/daviplata.png" alt="Daviplata">
+            <img src="img/bancolombia.png" alt="Bancolombia">
+            <img src="img/visa.png" alt="Visa">
+            <img src="img/mastercard.png" alt="Mastercard">
+            <img src="img/paypal.png" alt="PayPal">
+        </div>
+    </div>
+</div>
+<!-- ⭐⭐⭐ FIN DE LA SECCIÓN DE SUPLEMENTOS ⭐⭐⭐ -->
+
+<section id="motivacion" class="motivacion-section reveal">
+    <h2>Mensaje motivacional</h2>
+    <p id="mensajeMotivacional" class="motivacion-text">Cargando...</p>
+</section>
+
+<section class="entrenador-section reveal">
+    <h2>Tu entrenador digital</h2>
+
+    <div class="entrenador-card">
+        <h3>Kevin Daniel Rincón</h3>
+        <p class="texto-sec">Entrenador Personal Digital & Entrenador Personal Certificado</p>
+
+        <p class="texto-sec">
+            Especialista en entrenamiento funcional, pérdida de peso, rutinas personalizadas y resultados eficientes.
+        </p>
+
+        <p class="texto-sec frase">
+            “El progreso es tu respuesta, los resultados marcan la diferencia”
+        </p>
+
+        <div class="contacto-entrenador">
+            <p>📞 304 339 7589</p>
+            <p>📧 kevin.daniel2408@gmail.com</p>
+        </div>
+    </div>
+</section>
+
+<section class="contacto-directo reveal">
+    <h2>¿Necesitas un entrenador personal?</h2>
+    <p>Puedo crear tu plan personalizado, ayudarte a mejorar tu técnica y acompañarte en tu proceso.</p>
+
+    <div class="contacto-box">
+        <p>📞 <strong>304 339 7589</strong></p>
+        <p>📧 <strong>kevin.daniel2408@gmail.com</strong></p>
+    </div>
+</section>
+
+<footer class="reveal">
+    <p>GymMasterPro © 2026 — Entrenador Personal Digital: Kevin Daniel Rincón</p>
+    <p>Contacto: 304 339 7589 | kevin.daniel2408@gmail.com</p>
+    <p><em>"El progreso es tu respuesta, los resultados marcan la diferencia"</em></p>
+</footer>
+
+<a href="https://wa.me/573043397589" class="whatsapp-btn" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script src="js/app.js"></script>
+</body>
+</html>
+
+
+
