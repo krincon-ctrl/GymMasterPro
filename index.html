@@ -9,12 +9,14 @@
     <meta name="author" content="Kevin Daniel Rincón">
     <meta name="robots" content="index, follow">
 
-    <!-- RUTA CORREGIDA -->
     <link rel="stylesheet" href="./CSS/style.css">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
+<div id="notificacionMotivacional" class="notif-mot reveal">
+    <span id="notifTexto"></span>
+    <button id="notifCerrar">✖</button>
+</div>
 
 <div id="loader">
     <div class="spinner"></div>
@@ -46,6 +48,7 @@
 
 <section id="inicio" class="hero reveal">
     <div class="hero-text">
+        <h3 class="titulo-entrenador-inicio">Tu Entrenador Digital</h3>
         <h1 id="typing"></h1>
         <p>Genera rutinas personalizadas según tu objetivo, nivel y sexo.</p>
         <a href="#formulario" class="btn">Comenzar ahora</a>
@@ -55,7 +58,7 @@
 <section id="formulario" class="form-section reveal">
     <h2>Genera tu rutina personalizada</h2>
 
-    <form id="userForm">
+    <form id="userForm" onsubmit="event.preventDefault(); generarRutina();">
         <div class="form-group">
             <label>Nombre:</label>
             <input type="text" id="nombre" required>
@@ -98,7 +101,7 @@
         Borrar última rutina
     </button>
 
-    <div id="rutina" class="rutina-box"></div>
+    <div id="resultado" class="rutina-box"></div>
 </section>
 
 <section id="alimentacion" class="alimentacion-section reveal">
@@ -111,33 +114,30 @@
     <div id="listaSuplementos" class="grid-suplementos"></div>
 </section>
 
-<div id="modalSuplemento" class="modal">
+<div id="modal" class="modal">
     <div class="modal-content">
         <span onclick="cerrarModal()" class="close">&times;</span>
 
-        <h2 id="modalNombre"></h2>
-        <img id="modalImg" class="modal-img" alt="Suplemento">
-        <p id="modalUso"></p>
+        <h2 id="modal-nombre"></h2>
+        <img id="modal-img" class="modal-img" alt="Suplemento">
+        <p id="modal-descripcion"></p>
 
         <h3>Métodos de pago</h3>
         <div class="pagos">
             <img src="./IMG/nequi.png" alt="Nequi">
             <img src="./IMG/daviplata.png" alt="Daviplata">
-            <img src="./IMG/bancolombia.png" alt="Bancolombia">
             <img src="./IMG/visa.png" alt="Visa">
-            <img src="./IMG/mastercard.png" alt="Mastercard">
-            <img src="./IMG/paypal.png" alt="PayPal">
         </div>
     </div>
 </div>
 
 <section id="motivacion" class="motivacion-section reveal">
     <h2>Mensaje motivacional</h2>
-    <p id="mensajeMotivacional" class="motivacion-text">Cargando...</p>
+    <p id="motivacion-text" class="motivacion-text">Cargando...</p>
 </section>
 
 <section class="entrenador-section reveal">
-    <h2>Tu entrenador digital</h2>
+    <h2>Tu Entrenador Digital</h2>
 
     <div class="entrenador-card">
         <h3>Kevin Daniel Rincón</h3>
@@ -178,8 +178,31 @@
     <i class="fa-brands fa-whatsapp"></i>
 </a>
 
-<!-- RUTA CORREGIDA -->
-<script src="./JS/app.js"></script>
+<script type="module" src="./JS/rutinas.js"></script>
+<script type="module" src="./JS/app.js"></script>
+
+
+<div id="chatBubble" class="chat-bubble">💬</div>
+
+ 
+<div id="chatWindow" class="chat-window">
+    <div class="chat-header">
+        <h3>Entrenador Virtual</h3>
+
+        <div class="chat-header-buttons">
+            <button id="chatClear">🗑️</button>
+            <button id="chatClose">✖</button>
+        </div>
+    </div>
+
+    <div id="chatMessages" class="chat-messages"></div>
+
+    <div class="chat-input-box">
+        <input type="text" id="chatInput" placeholder="Escribe tu mensaje...">
+        <button id="chatSend">Enviar</button>
+    </div>
+</div>
 
 </body>
 </html>
+

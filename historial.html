@@ -6,6 +6,10 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="perfil-body">
+<div id="notificacionMotivacional" class="notif-mot reveal">
+    <span id="notifTexto"></span>
+    <button id="notifCerrar">✖</button>
+</div>
 
 <nav class="navbar">
     <h2>GymMasterPro</h2>
@@ -22,12 +26,58 @@
 
 <section class="perfil-section">
 
+    <!-- TITULO PRINCIPAL -->
     <div class="perfil-card reveal">
         <h2>Historial de rutinas</h2>
-        <p class="texto-sec">Aquí verás todas las rutinas que has generado.</p>
+        <p class="texto-sec">Aquí encontrarás todas las rutinas que has generado desde que comenzaste tu proceso.</p>
     </div>
 
-    <div id="listaHistorial" class="rutina-box"></div>
+    <!-- ESTADÍSTICAS DEL HISTORIAL -->
+    <div class="perfil-card reveal" style="margin-top:40px;">
+        <h2>Resumen general</h2>
+
+        <ul class="lista-progreso">
+            <li>📅 Rutinas generadas: <strong id="totalRutinas">0</strong></li>
+            <li>🔥 Objetivo más frecuente: <strong id="objetivoFrecuente">-</strong></li>
+            <li>🏋️‍♂️ Nivel más usado: <strong id="nivelFrecuente">-</strong></li>
+            <li>⏳ Última rutina generada: <strong id="ultimaFecha">-</strong></li>
+        </ul>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="perfil-card reveal" style="margin-top:40px;">
+        <h2>Filtrar historial</h2>
+
+        <div class="form-group">
+            <label>Filtrar por objetivo:</label>
+            <select id="filtroObjetivo">
+                <option value="todos">Todos</option>
+                <option value="bajar">Bajar de peso</option>
+                <option value="subir">Subir masa muscular</option>
+                <option value="mantener">Mantenerse</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Filtrar por nivel:</label>
+            <select id="filtroNivel">
+                <option value="todos">Todos</option>
+                <option value="principiante">Principiante</option>
+                <option value="intermedio">Intermedio</option>
+                <option value="avanzado">Avanzado</option>
+            </select>
+        </div>
+
+        <button class="btn" onclick="filtrarHistorial()">Aplicar filtros</button>
+    </div>
+
+    <!-- LISTA DEL HISTORIAL -->
+    <div class="perfil-card reveal" style="margin-top:40px;">
+        <h2>Rutinas generadas</h2>
+        <p class="texto-sec">Haz clic en una rutina para ver sus detalles.</p>
+    </div>
+
+    <div id="listaHistorial" class="rutina-box reveal"></div>
 
 </section>
 
@@ -37,8 +87,102 @@
     <p><em>"El progreso es tu respuesta, los resultados marcan la diferencia"</em></p>
 </footer>
 
-<script src="js/app.js"></script>
+<script type="module" src="js/rutinas.js"></script>
+<script type="module" src="js/app.js"></script>
+
+<script>
+// ===============================
+// CARGAR HISTORIAL
+// ===============================
+document.addEventListener("DOMContentLoaded", () => {
+    cargarHistorial();
+    calcularEstadisticas();
+});
+
+// ===============================
+// MOSTRAR HISTORIAL
+// ===============================
+function cargarHistorial(filtroObj = "todos", filtroNiv = "todos") {
+    const historial = JSON.parse(localStorage.getItem("historial")) || [];
+    const contenedor = document.getElementById("listaHistorial");
+    contenedor.innerHTML = "";
+
+    historial.forEach((item, index) => {
+        if ((filtroObj === "todos" || item.objetivo === filtroObj) &&
+            (filtroNiv === "todos" || item.nivel === filtroNiv)) {
+
+            const card = document.createElement("div");
+            card.classList.add("card");
+
+            card.innerHTML = `
+                <h3>Rutina #${index + 1}</h3>
+                <p><strong>Nombre:</strong> ${item.nombre}</p>
+                <p><strong>Sexo:</strong> ${item.sexo}</p>
+                <p><strong>Objetivo:</strong> ${item.objetivo}</p>
+                <p><strong>Nivel:</strong> ${item.nivel}</p>
+                <p><strong>Fecha:</strong> ${item.fecha}</p>
+            `;
+
+            contenedor.appendChild(card);
+        }
+    });
+}
+
+// ===============================
+// FILTROS
+// ===============================
+function filtrarHistorial() {
+    const obj = document.getElementById("filtroObjetivo").value;
+    const niv = document.getElementById("filtroNivel").value;
+    cargarHistorial(obj, niv);
+}
+
+// ===============================
+// ESTADÍSTICAS
+// ===============================
+function calcularEstadisticas() {
+    const historial = JSON.parse(localStorage.getItem("historial")) || [];
+
+    document.getElementById("totalRutinas").textContent = historial.length;
+
+    if (historial.length === 0) return;
+
+    document.getElementById("ultimaFecha").textContent = historial[historial.length - 1].fecha;
+
+    const objetivos = {};
+    const niveles = {};
+
+    historial.forEach(r => {
+        objetivos[r.objetivo] = (objetivos[r.objetivo] || 0) + 1;
+        niveles[r.nivel] = (niveles[r.nivel] || 0) + 1;
+    });
+
+    document.getElementById("objetivoFrecuente").textContent =
+        Object.keys(objetivos).reduce((a, b) => objetivos[a] > objetivos[b] ? a : b);
+
+    document.getElementById("nivelFrecuente").textContent =
+        Object.keys(niveles).reduce((a, b) => niveles[a] > niveles[b] ? a : b);
+}
+</script>
+<div id="chatBubble" class="chat-bubble">💬</div>
+
+<div id="chatWindow" class="chat-window">
+    <div class="chat-header">
+        <h3>Entrenador Virtual</h3>
+        <button id="chatClose">✖</button>
+    </div>
+
+    <div id="chatMessages" class="chat-messages"></div>
+
+    <div class="chat-input-box">
+        <input type="text" id="chatInput" placeholder="Escribe tu mensaje...">
+        <button id="chatSend">Enviar</button>
+    </div>
+</div>
+
 </body>
 </html>
+
+
 
 

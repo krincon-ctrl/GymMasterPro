@@ -6,6 +6,10 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="perfil-body">
+<div id="notificacionMotivacional" class="notif-mot reveal">
+    <span id="notifTexto"></span>
+    <button id="notifCerrar">✖</button>
+</div>
 
 <nav class="navbar">
     <h2>GymMasterPro</h2>
@@ -24,7 +28,7 @@
 
     <div class="perfil-card reveal">
         <h2>Panel de administrador</h2>
-        <p class="texto-sec">Aquí puedes ver la información guardada en este navegador.</p>
+        <p class="texto-sec">Información almacenada en este navegador.</p>
     </div>
 
     <div class="perfil-card reveal">
@@ -33,8 +37,23 @@
     </div>
 
     <div class="perfil-card reveal">
-        <h3>Rutinas generadas (historial)</h3>
+        <h3>Resumen general</h3>
+        <ul class="lista-progreso">
+            <li>📅 Rutinas generadas: <strong id="adminTotalRutinas">0</strong></li>
+            <li>📊 Registros de progreso: <strong id="adminTotalProgreso">0</strong></li>
+            <li>🔥 Objetivo más usado: <strong id="adminObjetivoFrecuente">-</strong></li>
+            <li>🏋️‍♂️ Nivel más usado: <strong id="adminNivelFrecuente">-</strong></li>
+        </ul>
+    </div>
+
+    <div class="perfil-card reveal">
+        <h3>Rutinas generadas</h3>
         <ul id="adminRutinas" class="lista-progreso"></ul>
+    </div>
+
+    <div class="perfil-card reveal">
+        <h3>Progreso registrado</h3>
+        <ul id="adminProgreso" class="lista-progreso"></ul>
     </div>
 
 </section>
@@ -45,7 +64,69 @@
     <p><em>"El progreso es tu respuesta, los resultados marcan la diferencia"</em></p>
 </footer>
 
-<script src="js/app.js"></script>
+<script type="module" src="js/rutinas.js"></script>
+<script type="module" src="js/app.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    cargarAdmin();
+});
+
+function cargarAdmin() {
+    const usuario = localStorage.getItem("usuario") || "No registrado";
+    const historial = JSON.parse(localStorage.getItem("historial")) || [];
+    const progreso = JSON.parse(localStorage.getItem("progreso")) || [];
+
+    document.getElementById("adminUsuario").textContent = usuario;
+    document.getElementById("adminTotalRutinas").textContent = historial.length;
+    document.getElementById("adminTotalProgreso").textContent = progreso.length;
+
+    const objetivos = {};
+    const niveles = {};
+
+    historial.forEach(r => {
+        objetivos[r.objetivo] = (objetivos[r.objetivo] || 0) + 1;
+        niveles[r.nivel] = (niveles[r.nivel] || 0) + 1;
+    });
+
+    document.getElementById("adminObjetivoFrecuente").textContent =
+        Object.keys(objetivos).length ? Object.keys(objetivos).reduce((a, b) => objetivos[a] > objetivos[b] ? a : b) : "-";
+
+    document.getElementById("adminNivelFrecuente").textContent =
+        Object.keys(niveles).length ? Object.keys(niveles).reduce((a, b) => niveles[a] > niveles[b] ? a : b) : "-";
+
+    const listaRutinas = document.getElementById("adminRutinas");
+    listaRutinas.innerHTML = "";
+    historial.forEach((r, i) => {
+        const li = document.createElement("li");
+        li.textContent = `Rutina #${i + 1} — ${r.objetivo} (${r.nivel}) — ${r.fecha}`;
+        listaRutinas.appendChild(li);
+    });
+
+    const listaProgreso = document.getElementById("adminProgreso");
+    listaProgreso.innerHTML = "";
+    progreso.forEach(p => {
+        const li = document.createElement("li");
+        li.textContent = `${p.fecha} — Peso: ${p.peso} kg | Cintura: ${p.cintura} cm | Pecho: ${p.pecho} cm`;
+        listaProgreso.appendChild(li);
+    });
+}
+</script>
+<div id="chatBubble" class="chat-bubble">💬</div>
+
+<div id="chatWindow" class="chat-window">
+    <div class="chat-header">
+        <h3>Entrenador Virtual</h3>
+        <button id="chatClose">✖</button>
+    </div>
+
+    <div id="chatMessages" class="chat-messages"></div>
+
+    <div class="chat-input-box">
+        <input type="text" id="chatInput" placeholder="Escribe tu mensaje...">
+        <button id="chatSend">Enviar</button>
+    </div>
+</div>
+
 </body>
 </html>
-

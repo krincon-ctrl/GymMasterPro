@@ -9,6 +9,10 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body class="perfil-body">
+<div id="notificacionMotivacional" class="notif-mot reveal">
+    <span id="notifTexto"></span>
+    <button id="notifCerrar">✖</button>
+</div>
 
 <nav class="navbar">
     <h2>GymMasterPro</h2>
@@ -94,6 +98,21 @@
     <p>Contacto: 304 339 7589 | kevin.daniel2408@gmail.com</p>
     <p><em>"El progreso es tu respuesta, los resultados marcan la diferencia"</em></p>
 </footer>
+<div id="chatBubble" class="chat-bubble">💬</div>
+
+<div id="chatWindow" class="chat-window">
+    <div class="chat-header">
+        <h3>Entrenador Virtual</h3>
+        <button id="chatClose">✖</button>
+    </div>
+
+    <div id="chatMessages" class="chat-messages"></div>
+
+    <div class="chat-input-box">
+        <input type="text" id="chatInput" placeholder="Escribe tu mensaje...">
+        <button id="chatSend">Enviar</button>
+    </div>
+</div>
 
 </body>
 </html>
